@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCI Zone XII | Official Launching Portal</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Official launching countdown for JCI India Zone 12. Empowering young leaders, fostering community service, and creating sustainable impact.">
+    <meta name="keywords" content="JCI, JCI India, JCI Zone 12, Junior Chamber International, Young Leaders, Countdown, Launching">
+    <meta name="author" content="JCI India Zone 12">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit for modern, clean premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for modern crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Core CSS Link -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Dynamic Particle Canvas for rich ambient background -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- Blur mesh backdrop spots for aesthetic depth -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <!-- Smart Redirect Header Banner -->
+    <header class="redirect-header" id="redirect-header" style="display: none;">
+        <div class="redirect-progress-bar" id="redirect-progress-bar"></div>
+        <div class="redirect-content-wrapper">
+            <div class="redirect-message">
+                <i class="fa-solid fa-circle-notch fa-spin redirect-spinner" id="redirect-spinner"></i>
+                <span id="redirect-text">Redirecting to main portal in <strong id="redirect-seconds">10</strong> seconds...</span>
+            </div>
+            <div class="redirect-actions">
+                <a href="https://zone-12.vercel.app/" class="btn btn-primary btn-sm" id="btn-proceed-direct">
+                    Proceed Immediately <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="brand-logo-container">
+                <!-- Premium SVG representation of JCI Crest with gradients -->
+                <svg class="jci-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00C4FF" />
+                            <stop offset="100%" stop-color="#006CD8" />
+                        </linearGradient>
+                        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFE600" />
+                            <stop offset="100%" stop-color="#FFA800" />
+                        </linearGradient>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="3" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    <!-- Outer glowing ring representing the globe -->
+                    <circle cx="50" cy="50" r="42" stroke="url(#blueGradient)" stroke-width="2" stroke-dasharray="6 3" />
+                    <!-- Shield/Wing shape typical of JCI -->
+                    <path d="M50 20C58 28 66 30 75 30C75 52 66 68 50 78C34 68 25 52 25 30C34 30 42 28 50 20Z" fill="url(#blueGradient)" fill-opacity="0.15" stroke="url(#blueGradient)" stroke-width="3" />
+                    <!-- Core human emblem representing leadership (gold) -->
+                    <circle cx="50" cy="42" r="8" fill="url(#goldGradient)" filter="url(#glow)" />
+                    <path d="M36 65C36 57 42 52 50 52C58 52 64 57 64 65V68H36V65Z" fill="url(#goldGradient)" filter="url(#glow)" />
+                </svg>
+                <div class="logo-divider"></div>
+                <div class="jci-brand-text">
+                    <span class="jci-global">JCI INDIA</span>
+                    <span class="jci-zone">ZONE XII</span>
+                </div>
+            </div>
+            
+            <h1 class="hero-title">Empowering Leaders,<br><span class="gradient-text">Creating Impact</span></h1>
+            <p class="hero-subtitle">We are shaping a brand-new digital ecosystem for our members. The official JCI Zone XII portal is launching soon.</p>
+            <div class="hero-actions" style="margin-top: 32px; position: relative; z-index: 10;">
+                <a href="https://zone-12.vercel.app/" class="btn btn-primary" id="btn-hero-proceed">
+                    Proceed to Live Portal <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section class="countdown-section">
+            <div class="countdown-grid">
+                
+                <!-- Days Card -->
+                <div class="countdown-card" id="card-days">
+                    <div class="card-inner">
+                        <div class="number-wrapper">
+                            <span class="countdown-number" id="days">00</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    <span class="countdown-label">Days</span>
+                </div>
+
+                <!-- Hours Card -->
+                <div class="countdown-card" id="card-hours">
+                    <div class="card-inner">
+                        <div class="number-wrapper">
+                            <span class="countdown-number" id="hours">00</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    <span class="countdown-label">Hours</span>
+                </div>
+
+                <!-- Minutes Card -->
+                <div class="countdown-card" id="card-minutes">
+                    <div class="card-inner">
+                        <div class="number-wrapper">
+                            <span class="countdown-number" id="minutes">00</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+
+                <!-- Seconds Card -->
+                <div class="countdown-card" id="card-seconds">
+                    <div class="card-inner">
+                        <div class="number-wrapper">
+                            <span class="countdown-number" id="seconds">00</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- JCI Creed Section -->
+        <section class="creed-section">
+            <div class="glass-container creed-container">
+                <div class="creed-header">
+                    <span class="badge"><i class="fa-solid fa-scroll"></i> The JCI Creed</span>
+                </div>
+                <div class="creed-slider-wrapper">
+                    <!-- Dynamic slide container -->
+                    <div class="creed-slideactive" id="creed-slide">
+                        "That faith in God gives meaning and purpose to human life;"
+                    </div>
+                </div>
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators" id="creed-indicators">
+                    <!-- Injected dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Interaction / Newsletter Section -->
+        <section class="interaction-section">
+            <div class="glass-container newsletter-container">
+                <h2 class="section-title"><i class="fa-regular fa-bell"></i> Subscribe for Launch Updates</h2>
+                <p class="section-desc">Join our mailing list to receive exclusive updates, invitations to our launch event, and immediate portal credentials when we go live.</p>
+                
+                <form class="newsletter-form" id="newsletter-form">
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fa-regular fa-envelope"></i></span>
+                        <input type="email" id="email-input" placeholder="Enter your email address" required aria-label="Email Address">
+                        <button type="submit" class="btn btn-submit" id="btn-subscribe">
+                            <span class="btn-text">Notify Me</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="form-feedback" id="form-feedback"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand-inline">
+                    <span class="brand-bold">JCI</span> India Zone XII
+                </div>
+                <p class="footer-brand-desc">A worldwide federation of young leaders and entrepreneurs working towards sustainable community developments.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3 class="footer-header">Quick Action</h3>
+                <a href="https://zone-12.vercel.app/" class="footer-link"><i class="fa-solid fa-angle-right"></i> Access Portal Immediately</a>
+                <a href="https://www.jciindia.in" target="_blank" class="footer-link"><i class="fa-solid fa-angle-right"></i> JCI India National Portal</a>
+                <a href="https://jci.cc" target="_blank" class="footer-link"><i class="fa-solid fa-angle-right"></i> JCI Global Website</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3 class="footer-header">Join the Movement</h3>
+                <p class="contact-item"><i class="fa-solid fa-envelope"></i> admin@jciindiazone12.org</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 JCI India Zone XII. All Rights Reserved. Designed with excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Core Script Link -->
+    <script src="app.js"></script>
+</body>
+</html>
